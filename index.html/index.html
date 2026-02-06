@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Matematika</title>
+<style>
+body {
+    background:#1e1e2f;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+}
+.container {
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+}
+.card {
+    background:#2a2a40;
+    padding:20px;
+    border-radius:10px;
+}
+button {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.opsi { background:#4cafef; color:black; }
+img {
+    width:150px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- START SCREEN -->
+<div id="start" class="card">
+    <h2>🎮 Game Matematika</h2>
+    <p>by fachriza dzikri</p>
+    <button onclick="mulai()">SIAP MULAI</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="card hidden">
+    <img id="gambar" src="img1.jpg">
+    <div>⏱️ Waktu: <span id="time">10</span></div>
+    <h3 id="soal"></h3>
+
+    <button class="opsi" onclick="jawab(0)" id="b0"></button>
+    <button class="opsi" onclick="jawab(1)" id="b1"></button>
+    <button class="opsi" onclick="jawab(2)" id="b2"></button>
+    <button class="opsi" onclick="jawab(3)" id="b3"></button>
+
+    <div>⭐ Skor: <span id="score">0</span></div>
+</div>
+
+</div>
+
+<!-- AUDIO (TIDAK DIUBAH) -->
+<audio id="benar" src="hidup-jokowi.mp3"></audio>
+<audio id="salah" src="uh-roblox-death-sound.mp3"></audio>
+
+
+<script>
+let score = 0;
+let correct = 0;
+let time = 10;
+let timer;
+
+const images = ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg","img6.jpg"];
+
+function mulai(){
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    soalBaru();
+}
+
+function soalBaru(){
+    clearInterval(timer);
+    time = 10;
+    document.getElementById("time").innerText = time;
+
+    document.getElementById("gambar").src =
+        images[Math.floor(Math.random()*images.length)];
+
+    let a = Math.floor(Math.random()*10)+1;
+    let b = Math.floor(Math.random()*10)+1;
+    let ops = ["+","-","×"];
+    let op = ops[Math.floor(Math.random()*3)];
+    let hasil;
+
+    if(op==="+") hasil=a+b;
+    if(op==="-") hasil=a-b;
+    if(op==="×") hasil=a*b;
+
+    document.getElementById("soal").innerText = `${a} ${op} ${b} = ?`;
+
+    correct = Math.floor(Math.random()*4);
+    for(let i=0;i<4;i++){
+        let val = hasil + Math.floor(Math.random()*6-3);
+        if(i===correct) val = hasil;
+        document.getElementById("b"+i).innerText = val;
+    }
+
+    timer = setInterval(()=>{
+        time--;
+        document.getElementById("time").innerText = time;
+        if(time===0){
+            document.getElementById("salah").play();
+            soalBaru();
+        }
+    },1000);
+}
+
+function jawab(i){
+    clearInterval(timer);
+    if(i===correct){
+        score++;
+        document.getElementById("benar").play();
+    } else {
+        document.getElementById("salah").play();
+    }
+    document.getElementById("score").innerText = score;
+    setTimeout(soalBaru,500);
+}
+</script>
+
+</body>
+</html>
